@@ -105,13 +105,13 @@ Traps:
 
 - **`.claude/settings.json` and `.codex/rules/default.rules` carry the same block list — change both together.** `pnpm check:policy` proves the parity; a deliberate gap goes into the script's `DELIBERATE` list and the rules-file header.
 - **Never allow a rule that runs arbitrary code** — a raw `pnpm dlx`, a `find . *`, an MCP tool that executes SQL.
-- **`.tituskirch-skills.json`** configures the [TitusKirch skills](https://github.com/TitusKirch/skills); change it with the `tituskirch-skills-config` skill.
+- The [TitusKirch skills](https://github.com/TitusKirch/skills) use their defaults. Use `update-tituskirch-skills` to add repository preferences if needed.
 
 ## Branching and CI
 
 - **Work lands on `dev`.** `promotion-pr.yml` keeps the `dev` → `main` promotion PR open; bumpthis runs on `main`.
 - **`promotion-pr.yml` needs a repository setting:** Settings → Actions → General → *Allow GitHub Actions to create and approve pull requests*. Without it no PR ever appears.
-- **Changing the branch model moves these together:** `promotion-pr.yml`; `target-branch` and the security-update blocks in `dependabot.yml`; the branch filters in `ci.yml`, `codeql.yml`, and `render.yml`; `pr.base`, `release.stages` and `work.branch` in `.tituskirch-skills.json`.
+- **When changing the branch model**, update `promotion-pr.yml`, `target-branch` and the security-update blocks in `dependabot.yml`, and the branch filters in `ci.yml`, `codeql.yml` and `render.yml` together.
 - **Keep the duplicated security-update blocks in `dependabot.yml`** — the file says why.
 - **`ci.yml` runs on every pull request**, without `paths-ignore`, because `CI / Gate` is a required check. It has no push trigger: a push to `dev` is checked by the promotion PR that is always open on it. `render.yml` also runs on pushes to `main` and `dev`: it renders the example (three stills and the preview) and caches `data/dem/` and `data/geo/` keyed on the GPX.
 - **Merge PRs with a merge commit, never a squash**, or bumpthis cuts nothing.
