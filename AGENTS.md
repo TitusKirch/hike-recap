@@ -105,7 +105,7 @@ Traps:
 
 - **`.claude/settings.json` and `.codex/rules/default.rules` carry the same block list — change both together.** `pnpm check:policy` proves the parity; a deliberate gap goes into the script's `DELIBERATE` list and the rules-file header.
 - **Never allow a rule that runs arbitrary code** — a raw `pnpm dlx`, a `find . *`, an MCP tool that executes SQL.
-- **`.tituskirch-skills.json`** configures the [TitusKirch skills](https://github.com/TitusKirch/skills); change it with the `update-tituskirch-skills` skill.
+- The [TitusKirch skills](https://github.com/TitusKirch/skills) use their defaults. Use `update-tituskirch-skills` to add repository preferences if needed.
 
 ## Branching and CI
 
